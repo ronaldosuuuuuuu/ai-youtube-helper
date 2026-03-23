@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI YouTube Helper</title>
+</head>
+<body>
+
+  <h1>AI YouTube Helper 🚀</h1>
+
+  <input id="idea" placeholder="Enter video idea">
+  <button onclick="generate()">Generate</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function generate() {
+      let idea = document.getElementById("idea").value;
+
+      let res = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ idea })
+      });
+
+      let data = await res.json();
+      document.getElementById("result").innerText = data.text;
+    }
+  </script>
+
+</body>
+</html>
